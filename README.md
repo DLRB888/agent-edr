@@ -1,1 +1,1 @@
-# agent-edr
+# Agent EDR
