@@ -23,7 +23,7 @@
 ### 第一轮推荐任务
 
 ```text
-先阅读 Agent-EDR-本地Agent项目接管说明.md、README.md、
+先阅读 docs/project-takeover.md、README.md、
 docs/architecture.md 和 docs/milestones.md。
 
 第一步：检查项目结构和 Git 状态，在 Windows 原生 PowerShell 中运行

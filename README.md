@@ -127,7 +127,7 @@ WorkBuddy 5.3.11 已验证会向工具环境传入 Session、Tool Call 和 Conve
 再在另一个 PowerShell 关闭旧实例并启动受审查的 WorkBuddy：
 
 ```powershell
-./scripts/start-workbuddy-with-agent-edr.ps1
+./scripts/start-workbuddy-with-agent-edr.ps1 -WorkBuddyPath "C:\Path\To\WorkBuddy.exe"
 ```
 
 传感器成功接收 Binding 后通过 Event UID ACK 允许 Broker 恢复工具；没有传感器时工具失败关闭，
@@ -158,4 +158,5 @@ agent-edr/
 └── scripts/                   # 云端和Windows构建脚本
 ```
 
-继续开发前先阅读 [架构说明](docs/architecture.md) 和 [云端—本地工作流](docs/cloud-local-workflow.md)。
+继续开发前先阅读 [项目接管说明](docs/project-takeover.md)、[架构说明](docs/architecture.md) 和
+[云端—本地工作流](docs/cloud-local-workflow.md)。发现安全问题时，请按 [安全策略](SECURITY.md) 私下报告。

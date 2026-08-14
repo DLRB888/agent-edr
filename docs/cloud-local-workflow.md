@@ -41,7 +41,7 @@ cd agent-edr
 git pull --rebase
 # 修改与测试
 git add .
-git commit -m "feat: implement kernel process ETW consumer"
+git commit -m "实现内核进程 ETW 采集"
 git push
 ```
 
@@ -61,4 +61,5 @@ feature/execution-broker   Tool Call根进程绑定
 feature/ocsf-extension     EADR扩展Schema
 ```
 
-第一阶段建议使用私有仓库，因为后续可能出现终端路径、命令行、样本名、IP和调试日志。
+当前仓库是公开仓库。每次提交前必须检查终端路径、命令行、样本名、IP、调试日志、运行时数据库和密钥；
+这些本机证据只留在受控环境中，不进入 Git 历史。

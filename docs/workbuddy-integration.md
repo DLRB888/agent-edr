@@ -93,7 +93,7 @@ WorkBuddy PowerShell Tool（原生 / ConPTY / Sandbox）
 构建后，关闭已经运行的 WorkBuddy，再执行：
 
 ```powershell
-./scripts/start-workbuddy-with-agent-edr.ps1
+./scripts/start-workbuddy-with-agent-edr.ps1 -WorkBuddyPath "C:\Path\To\WorkBuddy.exe"
 ```
 
 脚本只给新启动的 WorkBuddy 进程设置环境变量，不修改 `app.asar` 或安装文件。正常关闭该实例后，
@@ -178,7 +178,7 @@ WorkBuddy 风格环境 → 独立 Proxy → Binding journal
 ./scripts/run-workbuddy-sensor.ps1
 
 # 窗口 2：关闭旧 WorkBuddy 后，用相同 journal/ACK 配置启动新实例。
-./scripts/start-workbuddy-with-agent-edr.ps1
+./scripts/start-workbuddy-with-agent-edr.ps1 -WorkBuddyPath "C:\Path\To\WorkBuddy.exe"
 ```
 
 两个脚本都从 Windows `LastBootUpTime` 生成同一 Boot UID。若传感器未运行，代理会失败关闭，这是

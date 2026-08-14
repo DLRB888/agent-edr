@@ -6,3 +6,21 @@
 *.VC.db
 *.VC.VC.opendb
 out/
+
+# Local configuration and runtime evidence must never enter the public repo.
+.env
+.env.*
+!.env.example
+*.log
+*.etl
+*.evtx
+*.dmp
+*.db
+*.sqlite
+*.sqlite3
+
+# Private keys and signing bundles.
+*.key
+*.pem
+*.p12
+*.pfx

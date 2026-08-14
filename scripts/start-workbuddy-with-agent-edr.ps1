@@ -1,5 +1,6 @@
 param(
-    [string]$WorkBuddyPath = "C:\Path\To\WorkBuddy.exe",
+    [Parameter(Mandatory = $true)]
+    [string]$WorkBuddyPath,
     [string]$ProxyPath = "",
     [string]$SandboxRelayPath = "",
     [string]$RealSandboxCliPath = "",
