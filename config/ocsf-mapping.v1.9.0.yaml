@@ -1,0 +1,53 @@
+schema_version: 1.9.0
+
+# 数值只表达当前固定基线。升级 OCSF 时必须重新跑 Schema 校验。
+mappings:
+  execution_binding:
+    source: execution_broker
+    class_uid: 9901
+    class_name: EADR Agent Execution
+    activity_id: 1
+    activity_name: Execute
+    triple: [tool_call, Executes, process]
+    status: eadr_extension_draft
+
+  process_start:
+    source: Microsoft-Windows-Kernel-Process
+    class_uid: 1007
+    class_name: Process Activity
+    activity_id: 1
+    activity_name: Launch
+    triple: [actor.process, ProcessCreate, process]
+
+  file_write:
+    source: Microsoft-Windows-Kernel-File
+    class_uid: 1001
+    class_name: File System Activity
+    activity_id: 3
+    activity_name: Update
+    triple: [actor.process, Write, file]
+
+  network_connect:
+    source: Microsoft-Windows-Kernel-Network
+    class_uid: 4001
+    class_name: Network Activity
+    activity_id: 1
+    activity_name: Open
+    triple: [actor.process, Connect, dst_endpoint]
+
+  dns_query:
+    source: Microsoft-Windows-DNS-Client
+    class_uid: 4003
+    class_name: DNS Activity
+    activity_id: 1
+    activity_name: Query
+    triple: [actor.process, DnsQuery, query.hostname]
+
+  service_create:
+    source: Windows service telemetry
+    class_uid: 9902
+    class_name: EADR Windows Service Activity
+    activity_id: 1
+    activity_name: Create
+    triple: [actor.process, CreateService, windows_service]
+    status: eadr_extension_draft

@@ -1,0 +1,31 @@
+rules:
+  - uid: rule.agent.tool_writes_executable
+    title: Agent tool execution wrote an executable file
+    severity: high
+    when:
+      relation: Write
+      object_type: file
+      path_suffix: .exe
+      require_tool_call_context: true
+
+  - uid: rule.agent.remote_memory_allocate
+    title: Agent tool process allocated memory in another process
+    severity: medium
+    assessment: injection_inconclusive
+    when:
+      relation: RemoteAllocate
+      require_tool_call_context: true
+
+  - uid: rule.agent.remote_injection_sequence
+    title: Agent tool process completed a remote injection behavior sequence
+    severity: high
+    assessment: injection_behavior_observed
+    when:
+      all_in_order:
+        - relation: RemoteAllocate
+        - relation: RemoteWrite
+        - relation: TransferExecution
+      same_execution_uid: true
+      same_source_process_uid: true
+      same_target_process_uid: true
+      within: 2m
